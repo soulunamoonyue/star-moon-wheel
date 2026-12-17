@@ -1,0 +1,81 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+================================================================================
+非商业开源与禁止商用声明 / Non-Commercial License Notice
+================================================================================
+
+【中文声明】
+本项目《星月转盘》（Star-Moon Wheel，Souluna Rec Room 识月球活动室项目之一）
+采用 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+（知识共享 署名-非商业性使用-相同方式共享 4.0 国际，简称 CC BY-NC-SA 4.0）开源协议。
+
+覆盖范围：
+本协议适用于本仓库内的全部源代码、配置模板、文档以及内置的 AI 伴侣立绘、
+头像与表情差分美术资源（含 `content/assets/companions/` 下全部素材）。
+
+允许的使用方式（必须同时满足署名与相同方式共享）：
+1. 个人游玩体验、学习研究、技术交流与二次开发；
+2. 在注明原作者与项目出处（soulunamoonyue / Souluna Rec Room · 《星月转盘》）
+   的前提下进行非商业分发或基于 CC BY-NC-SA 4.0 协议共享衍生作品。
+
+明确禁止的行为（未经作者书面授权，禁止任何形式的商业用途）：
+1. 禁止直接或变相出售本项目的源代码、打包镜像、服务端或美术资源；
+2. 禁止将其用于商业 SaaS、付费托管部署、付费会员制站点、付费群聊/商业陪玩服务
+   或任何带有收费墙（Paywall）、广告变现、抽成等商业营利场景；
+3. 禁止将内置 AI 伴侣立绘、头像与表情差分资源用于任何商业宣传、商品或商业项目。
+
+如需商业授权或有其他合作需求，请事先联系项目作者取得明确书面许可。
+
+--------------------------------------------------------------------------------
+
+[English Summary]
+Star-Moon Wheel (part of Souluna Rec Room) is licensed under the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0) license.
+
+Scope:
+This license applies to all source code, configuration templates, documentation,
+and bundled AI companion portrait, avatar, and expression sprite assets
+(including all files under `content/assets/companions/`).
+
+You are free to:
+- Share: copy and redistribute the material in any medium or format.
+- Adapt: remix, transform, and build upon the material.
+
+Under the following terms:
+- Attribution: You must give appropriate credit, provide a link to the license,
+  and indicate if changes were made.
+- NonCommercial (NO COMMERCIAL USE): You may NOT use the material—including
+  the software or bundled companion artwork—for commercial purposes, paid
+  hosting/SaaS, resale, paywalled deployment, or commercial monetization
+  without prior explicit written permission from the author (soulunamoonyue).
+- ShareAlike: If you remix, transform, or build upon the material, you must
+  distribute your contributions under the same CC BY-NC-SA 4.0 license.
+
+================================================================================
+Official Legal Code / 完整法律文本
+================================================================================
+
+By exercising the Licensed Rights (defined below), You accept and agree to be
+bound by the terms and conditions of this Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International Public License ("Public
+License").
+
+Full canonical legal text:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Summary & Human-Readable Deed:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Key Legal Principles (CC BY-NC-SA 4.0):
+- NonCommercial means not primarily intended for or directed towards
+  commercial advantage or monetary compensation.
+- Subject to the terms and conditions of this Public License, the Licensor
+  hereby grants You a worldwide, royalty-free, non-sublicensable, non-exclusive,
+  irrevocable license to exercise the Licensed Rights in the Licensed Material
+  to reproduce and Share the Licensed Material, in whole or in part, for
+  NonCommercial purposes only; and produce, reproduce, and Share Adapted
+  Material for NonCommercial purposes only.
+- THE LICENSED MATERIAL IS OFFERED AS-IS AND AS-AVAILABLE, AND LICENSOR MAKES
+  NO REPRESENTATIONS OR WARRANTIES OF ANY KIND CONCERNING THE LICENSED MATERIAL,
+  WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHER.

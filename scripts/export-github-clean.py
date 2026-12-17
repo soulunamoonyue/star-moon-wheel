@@ -22,6 +22,7 @@ ALLOWED_ROOT_FILES = {
     ".env.example",
     "README.md",
     "DESIGN.md",
+    "LICENSE",
     "启动星月转盘.bat",
 }
 
@@ -88,8 +89,15 @@ def should_exclude(rel: pathlib.Path) -> bool:
 
 def export_clean_copy() -> tuple[int, int]:
     if DST_ROOT.exists():
-        shutil.rmtree(DST_ROOT)
-    DST_ROOT.mkdir(parents=True, exist_ok=True)
+        for child in DST_ROOT.iterdir():
+            if child.name == ".git":
+                continue
+            if child.is_dir():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
+    else:
+        DST_ROOT.mkdir(parents=True, exist_ok=True)
 
     copied = 0
     excluded = 0
@@ -147,6 +155,8 @@ def audit_clean_copy() -> None:
     for dirpath, dirnames, filenames in os.walk(DST_ROOT):
         cur_dir = pathlib.Path(dirpath)
         rel_dir = cur_dir.relative_to(DST_ROOT)
+        if rel_dir == pathlib.Path(".") and ".git" in dirnames:
+            dirnames.remove(".git")
         for d in dirnames:
             rel_sub = (rel_dir / d).as_posix()
             if d in EXCLUDED_DIR_NAMES or rel_sub in EXCLUDED_REL_PREFIXES:
