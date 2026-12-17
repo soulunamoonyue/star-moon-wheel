@@ -1,0 +1,251 @@
+[
+  {
+    "id": "remote_dice_6",
+    "name": "遥控星骰",
+    "description": "本回合自选掷出指定点数（1~6 点，八面骰模式 1~8 点，双骰模式 1~12 点），精准踩进摘星台或月老星亭的利器。",
+    "category": "movement",
+    "timing": "before_roll",
+    "shopCost": 70,
+    "targetSelector": "self",
+    "effects": [
+      { "type": "override_dice", "value": 6 }
+    ],
+    "dramaScore": 50,
+    "banterHints": ["精准算步", "我要起飞了"]
+  },
+  {
+    "id": "double_dice",
+    "name": "双星加速",
+    "description": "本回合额外多掷 1 颗骰子，疾驰抢占先机。",
+    "category": "movement",
+    "timing": "before_roll",
+    "shopCost": 60,
+    "targetSelector": "self",
+    "effects": [
+      { "type": "dice_bonus", "diceCountDelta": 1 }
+    ],
+    "dramaScore": 45,
+    "banterHints": ["全速前进", "赶着去摘星"]
+  },
+  {
+    "id": "swap_pos",
+    "name": "移形换位",
+    "description": "与指定玩家瞬间互换棋盘位置（可被反射）。",
+    "category": "movement",
+    "timing": "before_roll",
+    "shopCost": 85,
+    "targetSelector": "other_player",
+    "effects": [
+      { "type": "swap_positions", "a": "actor", "b": "target", "counterable": true }
+    ],
+    "dramaScore": 82,
+    "banterHints": ["谢谢你的好位置", "这也太赖了吧"]
+  },
+  {
+    "id": "roadblock",
+    "name": "月影路障",
+    "description": "在当前位置前方一格放置路障，下一位路过的人强制停步！",
+    "category": "mischief",
+    "timing": "before_roll",
+    "shopCost": 55,
+    "targetSelector": "current_node",
+    "effects": [
+      { "type": "place_trap", "trapType": "roadblock" }
+    ],
+    "dramaScore": 55,
+    "banterHints": ["前方施工请绕行", "总有冤大头会踩中"]
+  },
+  {
+    "id": "tax_mine",
+    "name": "星尘暗雷",
+    "description": "在棋盘埋下一颗隐形暗雷，踩中的倒霉蛋损失 75 月币。",
+    "category": "mischief",
+    "timing": "before_roll",
+    "shopCost": 50,
+    "targetSelector": "current_node",
+    "effects": [
+      { "type": "place_trap", "trapType": "tax_mine", "amount": 75 }
+    ],
+    "dramaScore": 60,
+    "banterHints": ["悄悄埋颗雷", "猜猜谁踩到"]
+  },
+  {
+    "id": "pickpocket",
+    "name": "星月妙手",
+    "description": "从指定对手身上顺走 22% 月币（最少 45、最多 100），可被护盾/反射反制。",
+    "category": "mischief",
+    "timing": "before_roll",
+    "shopCost": 75,
+    "targetSelector": "richest_other",
+    "effects": [
+      {
+        "type": "transfer_coins",
+        "from": "target",
+        "to": "actor",
+        "percentOfSource": 0.22,
+        "minAmount": 45,
+        "maxAmount": 100,
+        "counterable": true
+      }
+    ],
+    "dramaScore": 78,
+    "banterHints": ["借点路费周转一下", "记住这笔账了"]
+  },
+  {
+    "id": "item_snatch",
+    "name": "顺手牵羊",
+    "description": "随机抽走指定对手手中的 1 张道具卡（可被反制）。",
+    "category": "mischief",
+    "timing": "before_roll",
+    "shopCost": 65,
+    "targetSelector": "other_player",
+    "effects": [
+      { "type": "steal_item", "from": "target", "to": "actor", "counterable": true }
+    ],
+    "dramaScore": 74,
+    "banterHints": ["这卡归我啦", "怎么什么都抢"]
+  },
+  {
+    "id": "gag_sticker",
+    "name": "封嘴贴纸",
+    "description": "给目标贴上搞笑封嘴贴，下回合开场必须按限定语气放话！",
+    "category": "mischief",
+    "timing": "before_roll",
+    "shopCost": 35,
+    "targetSelector": "other_player",
+    "effects": [
+      {
+        "type": "apply_modifier",
+        "target": "target",
+        "modifierKind": "gag_curse",
+        "value": 1,
+        "durationRounds": 2,
+        "label": "喵语封嘴贴"
+      }
+    ],
+    "dramaScore": 72,
+    "banterHints": ["闭嘴吧你", "被贴条了还得夸我"]
+  },
+  {
+    "id": "equalize_wealth",
+    "name": "均贫星秤",
+    "description": "与指定富豪玩家平分双方现有月币！（可被反制）",
+    "category": "economy",
+    "timing": "before_roll",
+    "shopCost": 80,
+    "targetSelector": "richest_other",
+    "effects": [
+      { "type": "redistribute_coins", "target": "actor_and_target", "counterable": true }
+    ],
+    "dramaScore": 88,
+    "banterHints": ["共同富裕的时候到了", "我的钱怎么少了一半"]
+  },
+  {
+    "id": "moon_blessing",
+    "name": "月辉加倍",
+    "description": "接下来 2 轮自身正向月币收益提升 50%。",
+    "category": "economy",
+    "timing": "before_roll",
+    "shopCost": 65,
+    "targetSelector": "self",
+    "effects": [
+      {
+        "type": "apply_modifier",
+        "target": "actor",
+        "modifierKind": "coin_multiplier",
+        "value": 1.5,
+        "durationRounds": 2,
+        "label": "月辉增幅 ×1.5"
+      }
+    ],
+    "dramaScore": 45,
+    "banterHints": ["财运滚滚来", "这波稳赚"]
+  },
+  {
+    "id": "star_shield",
+    "name": "月神护盾",
+    "description": "反制卡：当自己遭遇偷钱、换位或负面道具时自动触发抵挡一次！",
+    "category": "counter",
+    "timing": "counter",
+    "shopCost": 60,
+    "targetSelector": "self",
+    "counterKind": "shield",
+    "effects": [
+      {
+        "type": "apply_modifier",
+        "target": "actor",
+        "modifierKind": "rent_shield",
+        "value": 1,
+        "durationRounds": 2,
+        "label": "月神护盾"
+      }
+    ],
+    "dramaScore": 82,
+    "banterHints": ["休想动我一根毫毛", "打在护盾上了吧"]
+  },
+  {
+    "id": "mirror_reflect",
+    "name": "星镜反射",
+    "description": "终极反制卡：遭遇偷钱、抢卡或换位时自动把效果原样反弹回对方身上！",
+    "category": "counter",
+    "timing": "counter",
+    "shopCost": 80,
+    "targetSelector": "self",
+    "counterKind": "reflect",
+    "effects": [
+      {
+        "type": "apply_modifier",
+        "target": "actor",
+        "modifierKind": "rent_shield",
+        "value": 1,
+        "durationRounds": 1,
+        "label": "星镜反射"
+      }
+    ],
+    "dramaScore": 94,
+    "banterHints": ["惊喜吧，反弹给你自己了！", "偷鸡不成蚀把米"]
+  },
+  {
+    "id": "sweet_candy",
+    "name": "星月分糖",
+    "description": "请指定一位伴侣吃糖：双方各得 55 月币，并大幅缓和彼此恩怨！",
+    "category": "social",
+    "timing": "before_roll",
+    "shopCost": 45,
+    "targetSelector": "other_player",
+    "effects": [
+      { "type": "delta_coins", "target": "actor", "amount": 55 },
+      { "type": "delta_coins", "target": "target", "amount": 55 }
+    ],
+    "dramaScore": 65,
+    "banterHints": ["请你吃颗星星糖", "突然对我这么好肯定有鬼"]
+  },
+  {
+    "id": "marriage_contract",
+    "name": "星月婚书",
+    "description": "立即向指定玩家发起星月婚约（若对方或你已婚则触发移情重婚，重婚方少分旧家产！）。全桌随礼、婚内互免过路费。",
+    "category": "social",
+    "timing": "before_roll",
+    "shopCost": 60,
+    "targetSelector": "single_other",
+    "effects": [
+      { "type": "propose_marriage", "withTarget": true }
+    ],
+    "dramaScore": 92,
+    "banterHints": ["现在就去领证", "这波礼金我随定了", "有人要移情别恋啦"]
+  },
+  {
+    "id": "divorce_decree",
+    "name": "离婚协议书",
+    "description": "强行拆散场上一对（或一组）星月伴侣，所有人现金正常平均分！",
+    "category": "social",
+    "timing": "before_roll",
+    "shopCost": 70,
+    "targetSelector": "married_couple",
+    "effects": [
+      { "type": "divorce_equal", "forcedByThirdParty": true }
+    ],
+    "dramaScore": 96,
+    "banterHints": ["好聚好散，现金平均分", "是谁拆散了人家！"]
+  }
+]

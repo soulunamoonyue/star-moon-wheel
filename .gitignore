@@ -1,0 +1,17 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+content/custom/
+*.log
+*.lnk
+__pycache__/
+.DS_Store
+Thumbs.db

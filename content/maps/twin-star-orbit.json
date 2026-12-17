@@ -1,0 +1,165 @@
+{
+  "id": "twin_star_orbit",
+  "name": "双子星轨",
+  "description": "带有两个真实岔路口的双环星轨图：既可走近道抢摘星台，也可绕外环狂揽月币与地产。",
+  "layoutShape": "figure8",
+  "minNodes": 20,
+  "maxNodes": 36,
+  "defaultNodes": 24,
+  "stepSize": 4,
+  "zones": [
+    { "id": "sol", "name": "阳月环", "color": "#f59e0b" },
+    { "id": "luna", "name": "银月环", "color": "#6366f1" },
+    { "id": "core", "name": "交汇星枢", "color": "#ec4899" }
+  ],
+  "anchors": [
+    {
+      "id": "start",
+      "name": "双星交汇台",
+      "tileType": "start",
+      "isJunction": true,
+      "tags": ["safe", "junction"]
+    },
+    {
+      "id": "shop_a",
+      "name": "东星市集",
+      "tileType": "shop",
+      "tags": ["shop"]
+    },
+    {
+      "id": "matchmaker",
+      "name": "红线星桥",
+      "tileType": "matchmaker",
+      "tags": ["social", "marriage"]
+    },
+    {
+      "id": "junction_east",
+      "name": "分星岔口",
+      "tileType": "junction",
+      "isJunction": true,
+      "tags": ["junction"]
+    },
+    {
+      "id": "fate_center",
+      "name": "星核神谕",
+      "tileType": "event",
+      "tags": ["event"]
+    },
+    {
+      "id": "portal_n",
+      "name": "北极星门",
+      "tileType": "portal",
+      "portalPairKey": "twin_gate",
+      "tags": ["portal"]
+    },
+    {
+      "id": "shop_b",
+      "name": "西星奇珍阁",
+      "tileType": "shop",
+      "tags": ["shop"]
+    },
+    {
+      "id": "portal_s",
+      "name": "南极星门",
+      "tileType": "portal",
+      "portalPairKey": "twin_gate",
+      "tags": ["portal"]
+    }
+  ],
+  "segments": [
+    {
+      "id": "tseg_1",
+      "fromAnchorId": "start",
+      "toAnchorId": "shop_a",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["晨星驿站", "金辉工坊"], "zoneIds": ["sol"], "priceRange": [100, 140], "rentRatio": 0.36 },
+        { "tileType": "coin_bonus", "weight": 2, "namePool": ["星轨津贴"], "baseAmount": 65 }
+      ]
+    },
+    {
+      "id": "tseg_2",
+      "fromAnchorId": "shop_a",
+      "toAnchorId": "matchmaker",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 2, "namePool": ["琥珀茶廊", "暖阳露台"], "zoneIds": ["sol"], "priceRange": [120, 155], "rentRatio": 0.36 },
+        { "tileType": "item_gain", "weight": 2, "namePool": ["双星礼盒"] },
+        { "tileType": "event", "weight": 1, "namePool": ["鹊桥偶遇"] }
+      ]
+    },
+    {
+      "id": "tseg_3",
+      "fromAnchorId": "matchmaker",
+      "toAnchorId": "junction_east",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["望星长廊", "极光栈道"], "zoneIds": ["core"], "priceRange": [140, 180], "rentRatio": 0.38 },
+        { "tileType": "coin_bonus", "weight": 1, "namePool": ["星雨偏财"], "baseAmount": 75 }
+      ]
+    },
+    {
+      "id": "tseg_4",
+      "fromAnchorId": "junction_east",
+      "toAnchorId": "fate_center",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "event", "weight": 2, "namePool": ["星辰潮汐"] },
+        { "tileType": "property", "weight": 2, "namePool": ["秘境回廊", "月影别院"], "zoneIds": ["core"], "priceRange": [160, 200], "rentRatio": 0.4 }
+      ]
+    },
+    {
+      "id": "tseg_5",
+      "fromAnchorId": "fate_center",
+      "toAnchorId": "portal_n",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["银辉塔楼", "冷月书阁"], "zoneIds": ["luna"], "priceRange": [145, 185], "rentRatio": 0.38 },
+        { "tileType": "coin_loss", "weight": 1, "namePool": ["星尘风暴"], "baseAmount": 35 }
+      ]
+    },
+    {
+      "id": "tseg_6",
+      "fromAnchorId": "portal_n",
+      "toAnchorId": "shop_b",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "item_gain", "weight": 2, "namePool": ["星际货舱"] },
+        { "tileType": "property", "weight": 2, "namePool": ["深蓝观测站", "幻月剧场"], "zoneIds": ["luna"], "priceRange": [165, 210], "rentRatio": 0.4 }
+      ]
+    },
+    {
+      "id": "tseg_7",
+      "fromAnchorId": "shop_b",
+      "toAnchorId": "portal_s",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "coin_bonus", "weight": 2, "namePool": ["星港红利"], "baseAmount": 85 },
+        { "tileType": "property", "weight": 2, "namePool": ["梦境港口", "琉璃星殿"], "zoneIds": ["luna"], "priceRange": [170, 215], "rentRatio": 0.4 }
+      ]
+    },
+    {
+      "id": "tseg_8",
+      "fromAnchorId": "portal_s",
+      "toAnchorId": "start",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "tax", "weight": 1, "namePool": ["轨道通行税"], "baseAmount": 40 },
+        { "tileType": "coin_bonus", "weight": 2, "namePool": ["归航奖金"], "baseAmount": 70 },
+        { "tileType": "event", "weight": 2, "namePool": ["岔路传闻"] }
+      ]
+    }
+  ],
+  "junctionBranches": [
+    { "fromAnchorId": "start", "branchToAnchorId": "fate_center" },
+    { "fromAnchorId": "junction_east", "branchToAnchorId": "shop_b" }
+  ]
+}

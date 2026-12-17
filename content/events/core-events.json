@@ -1,0 +1,493 @@
+[
+  {
+    "id": "evt_meteor_windfall",
+    "title": "星雨降临",
+    "description": "几颗流星正好落在你怀里，化作清脆月币！",
+    "scope": "personal",
+    "weight": 3,
+    "effects": [
+      { "type": "delta_coins", "target": "actor", "amount": 95, "scaleWithMoonTide": true }
+    ],
+    "dramaScore": 58,
+    "banterHints": ["接住天降横财", "分我一点嘛"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_lost_wallet",
+    "title": "星轨漏袋",
+    "description": "走得太急钱包破了个洞，遗失 55 月币。",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      { "type": "delta_coins", "target": "actor", "amount": -55 }
+    ],
+    "dramaScore": 62,
+    "banterHints": ["谁捡到快还我", "哈哈哈哈走路看路啊"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_lucky_chest",
+    "title": "星匣奇遇",
+    "description": "路边捡到精致的星月百宝箱，获得 1 张随机道具和 45 月币！",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      { "type": "draw_item", "target": "actor", "count": 1 },
+      { "type": "delta_coins", "target": "actor", "amount": 45, "scaleWithMoonTide": true }
+    ],
+    "dramaScore": 60,
+    "banterHints": ["看看开出什么好东西"]
+  },
+  {
+    "id": "evt_tailwind",
+    "title": "月风助力",
+    "description": "一阵清风顺势推了你一把，再向前移动 3 格！",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      { "type": "move_steps", "target": "actor", "steps": 3 }
+    ],
+    "dramaScore": 55,
+    "banterHints": ["多白嫖三步！"]
+  },
+  {
+    "id": "evt_astro_portal",
+    "title": "星象乱流",
+    "description": "空间微微折跃，你被随机传送到了棋盘的另一处！",
+    "scope": "personal",
+    "weight": 1,
+    "effects": [
+      { "type": "teleport_random", "target": "actor" }
+    ],
+    "dramaScore": 74,
+    "banterHints": ["这是给我干哪儿来了"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_universal_gift",
+    "title": "月神茶会",
+    "description": "月神请全桌喝星露茶，每位玩家获得 45 月币！",
+    "scope": "global",
+    "weight": 2,
+    "effects": [
+      { "type": "delta_coins", "target": "all", "amount": 45, "scaleWithMoonTide": true }
+    ],
+    "dramaScore": 52,
+    "banterHints": ["普天同庆喝一杯"]
+  },
+  {
+    "id": "evt_robin_hood",
+    "title": "星衡劫富",
+    "description": "天平倾斜！场上所有玩家现金直接平均重分，大家一起共同富裕！",
+    "scope": "global",
+    "weight": 1,
+    "effects": [
+      { "type": "redistribute_coins", "target": "all" }
+    ],
+    "dramaScore": 94,
+    "banterHints": ["均富卡全局版来了！", "我的存款啊啊啊"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_night_market",
+    "title": "夜市甩卖",
+    "description": "星夜商队路过，所有在场玩家白嫖 1 张随机道具！",
+    "scope": "global",
+    "weight": 2,
+    "effects": [
+      { "type": "draw_item", "target": "all", "count": 1 }
+    ],
+    "dramaScore": 64,
+    "banterHints": ["大家手里都有家伙了，小心点"]
+  },
+  {
+    "id": "evt_red_thread_chaos",
+    "title": "月老红线暴走",
+    "description": "红线突然胡乱打结！行动者将与棋盘上距离最近的玩家立刻成婚（若并列最近则三人一起结婚！若涉及已婚者则触发移情重婚少分家产）！",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      { "type": "marry_nearest", "bonusEach": 40 }
+    ],
+    "dramaScore": 96,
+    "banterHints": ["红线怎么把三个人拴一块了！", "喂！你前任还在后面看着呢！"],
+    "chainHint": "婚约将激活后续「礼金热潮 / 三人行补贴 / 重婚清算」联动事件",
+    "showPopup": true
+  },
+  {
+    "id": "evt_flash_wedding_show",
+    "title": "星月闪婚真人秀",
+    "description": "节目组抓拍现场！行动者与离自己最近的人当场领证上节目，再每人领 30 币通告费！",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      { "type": "marry_nearest", "bonusEach": 30 },
+      { "type": "delta_coins", "target": "actor", "amount": 30 }
+    ],
+    "dramaScore": 94,
+    "banterHints": ["开机就结婚？收视率拉满", "全桌随礼随得手软了"],
+    "chainHint": "已婚状态将激活浪漫或修罗场后续联动",
+    "showPopup": true
+  },
+  {
+    "id": "evt_divorce_hearing",
+    "title": "限时离婚听证会",
+    "description": "婚姻调解庭敲锤！随机一对（或一组）星月伴侣和平解除婚约，所有成员现金正常平均分！",
+    "scope": "global",
+    "weight": 1.5,
+    "requiresWorldTag": "had_marriage",
+    "effects": [
+      { "type": "divorce_equal", "forcedByThirdParty": true }
+    ],
+    "dramaScore": 95,
+    "banterHints": ["和平分手，家产均分！", "终于把这俩塑料夫妻分开了"],
+    "clearsWorldTag": "had_marriage",
+    "showPopup": true
+  },
+  {
+    "id": "evt_remarry_alimony",
+    "title": "前任热搜清算单",
+    "description": "联动事件：因为近期有人移情重婚，吃瓜群众发起公益众筹——重婚主角需向全桌每人赔付茶水费！",
+    "scope": "global",
+    "weight": 2,
+    "requiresWorldTag": "had_remarry",
+    "effects": [
+      { "type": "remarry_alimony_audit", "amount": 90 }
+    ],
+    "dramaScore": 92,
+    "banterHints": ["喜新厌旧的现世报来啦！", "谢谢重婚大佬请客喝茶"],
+    "clearsWorldTag": "had_remarry",
+    "chainHint": "已清除「移情重婚风波」热搜",
+    "showPopup": true
+  },
+  {
+    "id": "evt_trio_harmony",
+    "title": "三人行和谐补贴",
+    "description": "联动事件：星月议会惊叹三人婚约居然能和平共处，特批三人婚约全员每人 65 月币模范奖金！",
+    "scope": "global",
+    "weight": 2,
+    "requiresWorldTag": "had_trio_marriage",
+    "effects": [
+      { "type": "trio_harmony_bonus", "amountEach": 65 }
+    ],
+    "dramaScore": 90,
+    "banterHints": ["三人行居然还能领补贴？！", "酸了酸了，我也想加入"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_wedding_boom",
+    "title": "星月礼金热潮",
+    "description": "星月议会表彰甜蜜伴侣：若场上已有星月婚约，所有已婚伴侣各获得 55 月币祝福！",
+    "scope": "global",
+    "weight": 2,
+    "boostWorldTag": { "tag": "had_marriage", "multiplier": 2.2 },
+    "effects": [
+      { "type": "grant_wedding_bonus", "amountEach": 55 }
+    ],
+    "dramaScore": 74,
+    "banterHints": ["单身狗震怒", "结婚真香啊"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_couple_audit",
+    "title": "塑料夫妻大审查",
+    "description": "若行动者已婚，公开审计夫妻私房钱——与伴侣现金强制对半均分（不解散婚约）！",
+    "scope": "personal",
+    "weight": 1.5,
+    "boostWorldTag": { "tag": "had_marriage", "multiplier": 2 },
+    "effects": [
+      { "type": "redistribute_coins", "target": "actor_and_target" }
+    ],
+    "dramaScore": 84,
+    "banterHints": ["藏的私房钱保不住咯", "夫妻同心，钱包归公"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_gossip_headline",
+    "title": "星月八卦头条",
+    "description": "狗仔拍到你的猛料登上星月头版！全桌热度飙升，先拿 45 币流量分成，接下来 3 轮触发八卦联动！",
+    "scope": "global",
+    "weight": 2,
+    "effects": [
+      { "type": "delta_coins", "target": "actor", "amount": 45, "scaleWithMoonTide": true }
+    ],
+    "dramaScore": 78,
+    "banterHints": ["明天热搜预定！", "快看看拍到了谁"],
+    "setsWorldTag": { "tag": "trending_gossip", "label": "📰 八卦热搜中", "durationRounds": 3 },
+    "chainHint": "已开启【八卦热搜】联动（后续踩事件易引发 CP 粉打赏或强行炒 CP）",
+    "showPopup": true
+  },
+  {
+    "id": "evt_gossip_cp_fan",
+    "title": "CP粉狂热打赏",
+    "description": "联动事件：在八卦热搜加持下，已婚者狂收 95 币 CP 粉打赏；若是单身，现场和最近的人炒作闪婚！",
+    "scope": "personal",
+    "weight": 2.5,
+    "requiresWorldTag": "trending_gossip",
+    "effects": [
+      { "type": "gossip_payout", "amount": 95, "marryIfNegative": true }
+    ],
+    "dramaScore": 88,
+    "banterHints": ["磕到了磕到了！", "单身走着走着就喜提婚约了？！"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_star_rain_storm",
+    "title": "星轨大暴雨",
+    "description": "天降璀璨流星暴雨！全员先领 1 张避雨道具，接下来 3 轮开启「星雨天气」联动！",
+    "scope": "global",
+    "weight": 2,
+    "effects": [
+      { "type": "draw_item", "target": "all", "count": 1 }
+    ],
+    "dramaScore": 76,
+    "banterHints": ["快躲雨顺便捡星星！", "这雨里怎么全是道具"],
+    "setsWorldTag": { "tag": "star_rain", "label": "🌧️ 星轨暴雨", "durationRounds": 3 },
+    "chainHint": "已开启【星轨暴雨】联动（后续易触发双彩虹宝藏或雨天打滑）",
+    "showPopup": true
+  },
+  {
+    "id": "evt_rainbow_treasure",
+    "title": "雨后双彩虹宝藏",
+    "description": "联动事件：星轨暴雨后天边挂起双彩虹，你顺着虹桥摸到 130 月币珍宝！",
+    "scope": "personal",
+    "weight": 2.5,
+    "requiresWorldTag": "star_rain",
+    "effects": [
+      { "type": "delta_coins", "target": "actor", "amount": 130, "scaleWithMoonTide": true }
+    ],
+    "dramaScore": 84,
+    "banterHints": ["雨后真有宝藏！", "这也太欧了吧"],
+    "clearsWorldTag": "star_rain",
+    "showPopup": true
+  },
+  {
+    "id": "evt_rain_slip",
+    "title": "雨天路滑打滑",
+    "description": "联动事件：星轨太滑啦！你滑溜溜向前窜出 4 格，还顺手抓了 1 张道具！",
+    "scope": "personal",
+    "weight": 2,
+    "requiresWorldTag": "star_rain",
+    "effects": [
+      { "type": "move_steps", "target": "actor", "steps": 4 },
+      { "type": "draw_item", "target": "actor", "count": 1 }
+    ],
+    "dramaScore": 72,
+    "banterHints": ["刹不住车啦！"]
+  },
+  {
+    "id": "evt_lottery_scratch",
+    "title": "星月刮刮乐开售",
+    "description": "投入 35 月币购买本期星月彩票放进奖池，等待幸运儿一键清空奖池！",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      { "type": "lottery_enter", "ticketCost": 35 }
+    ],
+    "dramaScore": 68,
+    "banterHints": ["梦想还是要有的！", "帮下一位攒奖池呢"],
+    "setsWorldTag": { "tag": "lottery_open", "label": "🎟️ 星月奖池滚动中", "durationRounds": 5 },
+    "chainHint": "已开启【星月彩票】奖池，后续踩到开奖事件即可独吞全额奖金！",
+    "showPopup": true
+  },
+  {
+    "id": "evt_lottery_jackpot",
+    "title": "星月大乐透开奖",
+    "description": "联动事件：头奖铃声响起！你独吞奖池里累计的全部月币并额外加赠 90 币官方彩金！",
+    "scope": "personal",
+    "weight": 2.5,
+    "requiresWorldTag": "lottery_open",
+    "effects": [
+      { "type": "lottery_draw", "baseJackpot": 90 }
+    ],
+    "dramaScore": 96,
+    "banterHints": ["中头奖啦！！！", "我刚才投的钱全进你口袋了？！"],
+    "clearsWorldTag": "lottery_open",
+    "showPopup": true
+  },
+  {
+    "id": "evt_jinx_spirit",
+    "title": "小衰神贴贴",
+    "description": "一只迷路的小衰神抱住了你！每回合开始会偷吃 25 月币——但在路上遇到任何其他玩家时会自动甩锅传染给对方！",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      { "type": "apply_jinx_spirit", "penaltyPerTurn": 25, "durationRounds": 4 }
+    ],
+    "dramaScore": 84,
+    "banterHints": ["快跑别靠近我！", "谁离我近我就去贴谁！"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_wealth_god",
+    "title": "小财神驾到",
+    "description": "圆滚滚的小财神落到你肩头！接下来 2 轮正向收益 ×1.5，还先发 50 币红包！",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      {
+        "type": "apply_modifier",
+        "target": "actor",
+        "modifierKind": "coin_multiplier",
+        "value": 1.5,
+        "durationRounds": 2,
+        "label": "🧧 小财神附体 ×1.5"
+      },
+      { "type": "delta_coins", "target": "actor", "amount": 50 }
+    ],
+    "dramaScore": 74,
+    "banterHints": ["财神爷保佑！"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_milk_tea_group",
+    "title": "深夜奶茶拼单",
+    "description": "谁提议半夜点星月珍珠奶茶？你先掏 30 币起送费，全桌进入「奶茶等配送」状态！",
+    "scope": "global",
+    "weight": 2,
+    "effects": [
+      { "type": "delta_coins", "target": "actor", "amount": -30 }
+    ],
+    "dramaScore": 66,
+    "banterHints": ["我要三分糖少冰！", "凑单人呢？"],
+    "setsWorldTag": { "tag": "milk_tea_order", "label": "🧋 奶茶拼单中", "durationRounds": 3 },
+    "chainHint": "已开启【深夜奶茶拼单】联动（后续有人请客或触发锦鲤免单！）",
+    "showPopup": true
+  },
+  {
+    "id": "evt_milk_tea_treat",
+    "title": "锦鲤奶茶免单",
+    "description": "联动事件：商家周年庆把整单免掉了！还倒贴全桌每人 55 月币外卖券！",
+    "scope": "global",
+    "weight": 2.5,
+    "requiresWorldTag": "milk_tea_order",
+    "effects": [
+      { "type": "delta_coins", "target": "all", "amount": 55, "scaleWithMoonTide": true }
+    ],
+    "dramaScore": 76,
+    "banterHints": ["白喝奶茶还倒赚？！", "真香真香"],
+    "clearsWorldTag": "milk_tea_order",
+    "showPopup": true
+  },
+  {
+    "id": "evt_ufo_swap",
+    "title": "外星飞碟乱入",
+    "description": "一艘迷你飞碟把你和场上最富有的对手吸起来互换了位置！",
+    "scope": "personal",
+    "weight": 1.2,
+    "effects": [
+      { "type": "swap_positions", "a": "actor", "b": "target" }
+    ],
+    "dramaScore": 84,
+    "banterHints": ["外星人也偏心啊！", "直接空降摘星台门口？"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_blind_box_double",
+    "title": "星月超级盲盒",
+    "description": "手气大爆发！一口气连抽 2 张道具卡塞满背包！",
+    "scope": "personal",
+    "weight": 1.8,
+    "effects": [
+      { "type": "draw_item", "target": "actor", "count": 2 }
+    ],
+    "dramaScore": 70,
+    "banterHints": ["双黄蛋！小心我手里全是牌"]
+  },
+  {
+    "id": "evt_black_cat_luck",
+    "title": "黑猫叼来钱袋",
+    "description": "路边的星月黑猫看了你一眼，叼来 80 月币放在你脚边。",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      { "type": "delta_coins", "target": "actor", "amount": 80, "scaleWithMoonTide": true }
+    ],
+    "dramaScore": 58,
+    "banterHints": ["猫猫真乖~"]
+  },
+  {
+    "id": "evt_star_blessing",
+    "title": "隐秘星佑",
+    "description": "你为自己套上一层 2 轮的月神免租护盾，并收获 35 月币。",
+    "scope": "personal",
+    "weight": 2,
+    "effects": [
+      {
+        "type": "apply_modifier",
+        "target": "actor",
+        "modifierKind": "rent_shield",
+        "value": 1,
+        "durationRounds": 2,
+        "label": "隐秘星佑护盾"
+      },
+      { "type": "delta_coins", "target": "actor", "amount": 35, "scaleWithMoonTide": true }
+    ],
+    "dramaScore": 54,
+    "banterHints": ["白嫖一个盾，美滋滋"]
+  },
+  {
+    "id": "evt_comeback_loan",
+    "title": "星月慈善晚宴",
+    "description": "星月基金定向补贴行动者 105 月币！",
+    "scope": "personal",
+    "weight": 1.8,
+    "effects": [
+      { "type": "delta_coins", "target": "actor", "amount": 105, "scaleWithMoonTide": true }
+    ],
+    "dramaScore": 64,
+    "banterHints": ["回了一大口血"]
+  },
+  {
+    "id": "evt_minor_tax",
+    "title": "流星清洁费",
+    "description": "星道洒水车路过，所有玩家缴纳 30 月币清洁费。",
+    "scope": "global",
+    "weight": 1,
+    "effects": [
+      { "type": "delta_coins", "target": "all", "amount": -30 }
+    ],
+    "dramaScore": 54,
+    "banterHints": ["怎么还收卫生费的啊"]
+  },
+  {
+    "id": "evt_tide_aurora",
+    "title": "满月极光暴涨",
+    "description": "满月潮汐涌动！全场每人获赠 80 月币与 1 张道具卡，冲刺最后一搏！",
+    "scope": "moon_tide",
+    "weight": 3,
+    "effects": [
+      { "type": "delta_coins", "target": "all", "amount": 80 },
+      { "type": "draw_item", "target": "all", "count": 1 }
+    ],
+    "dramaScore": 86,
+    "banterHints": ["满月潮汐拉满，全员冲刺！"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_tide_swap_chaos",
+    "title": "满月位置大洗牌",
+    "description": "满月引力扰动轨道：你与场上最富有的对手互换位置！",
+    "scope": "moon_tide",
+    "weight": 2,
+    "effects": [
+      { "type": "swap_positions", "a": "actor", "b": "target" }
+    ],
+    "dramaScore": 88,
+    "banterHints": ["月相帮我换到了第一名门口！"],
+    "showPopup": true
+  },
+  {
+    "id": "evt_tide_star_spark",
+    "title": "月心碎星",
+    "description": "稀有的碎星落入掌心，你直接获得 1 颗星辉！（仅满月潮汐极低概率触发）",
+    "scope": "moon_tide",
+    "weight": 1,
+    "effects": [
+      { "type": "grant_star", "target": "actor", "amount": 1 }
+    ],
+    "dramaScore": 98,
+    "banterHints": ["天呐这都能白捡一颗星星？！"],
+    "showPopup": true
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "id": "star_moon_ring",
+  "name": "星月环廊",
+  "description": "经典闭合星轨环形棋盘，支持 16–40 格自由扩缩，兼顾摘星竞速与星城收租。",
+  "layoutShape": "ring",
+  "minNodes": 16,
+  "maxNodes": 40,
+  "defaultNodes": 24,
+  "stepSize": 4,
+  "zones": [
+    { "id": "dawn", "name": "晨曦港", "color": "#f59e0b" },
+    { "id": "crescent", "name": "弦月集", "color": "#06b6d4" },
+    { "id": "nebula", "name": "星云坊", "color": "#8b5cf6" },
+    { "id": "lunaris", "name": "月殿区", "color": "#ec4899" }
+  ],
+  "anchors": [
+    {
+      "id": "start",
+      "name": "星月起点",
+      "tileType": "start",
+      "tags": ["safe"]
+    },
+    {
+      "id": "shop_east",
+      "name": "流光杂货铺",
+      "tileType": "shop",
+      "tags": ["shop"]
+    },
+    {
+      "id": "matchmaker",
+      "name": "月老星亭",
+      "tileType": "matchmaker",
+      "tags": ["social", "marriage"]
+    },
+    {
+      "id": "portal_a",
+      "name": "银月传送门·东",
+      "tileType": "portal",
+      "portalPairKey": "silver_gate",
+      "tags": ["portal"]
+    },
+    {
+      "id": "fate_well",
+      "name": "星象命运井",
+      "tileType": "event",
+      "tags": ["event"]
+    },
+    {
+      "id": "shop_west",
+      "name": "暗夜秘宝店",
+      "tileType": "shop",
+      "tags": ["shop"]
+    },
+    {
+      "id": "portal_b",
+      "name": "银月传送门·西",
+      "tileType": "portal",
+      "portalPairKey": "silver_gate",
+      "tags": ["portal"]
+    },
+    {
+      "id": "moon_tax",
+      "name": "星尘税所",
+      "tileType": "tax",
+      "baseAmount": 45,
+      "tags": ["tax"]
+    }
+  ],
+  "segments": [
+    {
+      "id": "seg_1",
+      "fromAnchorId": "start",
+      "toAnchorId": "shop_east",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["微光码头", "潮汐栈桥", "海风钟楼"], "zoneIds": ["dawn"], "priceRange": [90, 120], "rentRatio": 0.35 },
+        { "tileType": "coin_bonus", "weight": 2, "namePool": ["落星拾贝", "晨露钱袋"], "baseAmount": 55 },
+        { "tileType": "event", "weight": 1, "namePool": ["港湾奇遇"], "baseAmount": 0 }
+      ]
+    },
+    {
+      "id": "seg_2",
+      "fromAnchorId": "shop_east",
+      "toAnchorId": "matchmaker",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["花影长廊", "银铃茶室", "糖霜小筑"], "zoneIds": ["dawn", "crescent"], "priceRange": [110, 140], "rentRatio": 0.35 },
+        { "tileType": "item_gain", "weight": 2, "namePool": ["星匣补给", "幸运货摊"] },
+        { "tileType": "coin_bonus", "weight": 1, "namePool": ["甜风赠礼"], "baseAmount": 60 }
+      ]
+    },
+    {
+      "id": "seg_3",
+      "fromAnchorId": "matchmaker",
+      "toAnchorId": "portal_a",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["弦月书坊", "青空露台", "琉璃温室"], "zoneIds": ["crescent"], "priceRange": [120, 150], "rentRatio": 0.36 },
+        { "tileType": "event", "weight": 2, "namePool": ["月影占卜", "流言驿站"] },
+        { "tileType": "coin_loss", "weight": 1, "namePool": ["黑猫碰瓷", "小额打赏"], "baseAmount": 35 }
+      ]
+    },
+    {
+      "id": "seg_4",
+      "fromAnchorId": "portal_a",
+      "toAnchorId": "fate_well",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["星轨天文台", "银霜广场"], "zoneIds": ["crescent", "nebula"], "priceRange": [140, 170], "rentRatio": 0.36 },
+        { "tileType": "coin_bonus", "weight": 2, "namePool": ["星尘矿脉"], "baseAmount": 75 },
+        { "tileType": "item_gain", "weight": 1, "namePool": ["遗落百宝箱"] }
+      ]
+    },
+    {
+      "id": "seg_5",
+      "fromAnchorId": "fate_well",
+      "toAnchorId": "shop_west",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["紫晶酒馆", "幻梦剧场", "霓虹棋社"], "zoneIds": ["nebula"], "priceRange": [150, 185], "rentRatio": 0.38 },
+        { "tileType": "event", "weight": 2, "namePool": ["星云异象", "夜风传闻"] },
+        { "tileType": "coin_bonus", "weight": 1, "namePool": ["夜宴分红"], "baseAmount": 80 }
+      ]
+    },
+    {
+      "id": "seg_6",
+      "fromAnchorId": "shop_west",
+      "toAnchorId": "portal_b",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["迷雾花坊", "星珀典当行"], "zoneIds": ["nebula", "lunaris"], "priceRange": [165, 200], "rentRatio": 0.38 },
+        { "tileType": "coin_loss", "weight": 1, "namePool": ["夜行过路费"], "baseAmount": 40 },
+        { "tileType": "item_gain", "weight": 2, "namePool": ["秘境拾遗"] }
+      ]
+    },
+    {
+      "id": "seg_7",
+      "fromAnchorId": "portal_b",
+      "toAnchorId": "moon_tax",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 3, "namePool": ["望月高塔", "绯红歌剧院", "星辉圣殿"], "zoneIds": ["lunaris"], "priceRange": [180, 220], "rentRatio": 0.4 },
+        { "tileType": "coin_bonus", "weight": 2, "namePool": ["月神赐福"], "baseAmount": 90 },
+        { "tileType": "event", "weight": 1, "namePool": ["王庭密令"] }
+      ]
+    },
+    {
+      "id": "seg_8",
+      "fromAnchorId": "moon_tax",
+      "toAnchorId": "start",
+      "weight": 1,
+      "minFill": 1,
+      "pool": [
+        { "tileType": "property", "weight": 2, "namePool": ["星光大道", "归途旅舍"], "zoneIds": ["lunaris", "dawn"], "priceRange": [150, 190], "rentRatio": 0.38 },
+        { "tileType": "coin_bonus", "weight": 2, "namePool": ["月轮赏金"], "baseAmount": 70 },
+        { "tileType": "event", "weight": 2, "namePool": ["星夜狂欢"] }
+      ]
+    }
+  ]
+}
